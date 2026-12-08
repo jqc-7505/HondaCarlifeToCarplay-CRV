@@ -1,0 +1,294 @@
+{
+  "repository": "https://github.com/xmz28/CarWithin",
+  "ref": "main snapshot downloaded 2026-12-04",
+  "source_archive_sha256": "dd29a23a5a816e35dbfcab74dc79812a00ffd8d467406854b3605b8ffdd1c3e4",
+  "ipa_tag": "v1.0.10",
+  "ipa_sha256": "6c8965500f42f71f355fc4d790f7b5bb9443898c1ed4b08b493de42064e40bf7",
+  "files": [
+    {
+      "upstream": "Sources/TDSCarKitCore/AccessoryIdentity.swift",
+      "local": "Sources/LocalCarPlay/Core/AccessoryIdentity.swift",
+      "upstream_sha256": "b215d4bf7ae731a1854c954751a8717f216b09886a52fab8901677aef315856c"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/AccessoryMessages.swift",
+      "local": "Sources/LocalCarPlay/Core/AccessoryMessages.swift",
+      "upstream_sha256": "7e553699979896829bc601f10eb80c06154080d508c467376085a2d479826f15"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/IAP2.swift",
+      "local": "Sources/LocalCarPlay/Core/IAP2.swift",
+      "upstream_sha256": "ddf147f16251552213fcfce70d381e75ce1613dfd1e6c16f001d4ecae1ce5fd5"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Binary.swift",
+      "local": "Sources/LocalCarPlay/Core/Binary.swift",
+      "upstream_sha256": "e2f78d8241a6160a285d3b062bbf94522a1d719695714917b2a9fb01de4b0ca0"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/AnnexB.swift",
+      "local": "Sources/LocalCarPlay/Core/AnnexB.swift",
+      "upstream_sha256": "26539a8ab06813b337444325cff8160e3543d1734dcc8d53893c0fe0c4af0b10"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/AudioStream.swift",
+      "local": "Sources/LocalCarPlay/Core/AudioStream.swift",
+      "upstream_sha256": "3d052d16e822b5ca3592943237230fb71471114dd074bd46e685b5ff520d6394"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/MFiSAP.swift",
+      "local": "Sources/LocalCarPlay/Core/MFiSAP.swift",
+      "upstream_sha256": "048c4c07cea9033d4562e0f900c622f94be6c2a9f5d80b42779c4c8918a5615f"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/OPACK.swift",
+      "local": "Sources/LocalCarPlay/Core/OPACK.swift",
+      "upstream_sha256": "0e64afcaa3832918d566da92470bc02f40e88b320e5655be36e15b9b7c800d1b"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/PairSetup.swift",
+      "local": "Sources/LocalCarPlay/Core/PairSetup.swift",
+      "upstream_sha256": "90fe768cdc11c1b5097662805eb832183a14f70639fe0847e2d9cac0de254ccd"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Pairing.swift",
+      "local": "Sources/LocalCarPlay/Core/Pairing.swift",
+      "upstream_sha256": "f5a799119c917e626fddc8146c0301c31fb627cf1504ac916253f50552829a8c"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/RTSP.swift",
+      "local": "Sources/LocalCarPlay/Core/RTSP.swift",
+      "upstream_sha256": "f18cc638c1527070727fde7bfff6cd46a5fc8679a2462d54068778598119c1b5"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/ScreenStream.swift",
+      "local": "Sources/LocalCarPlay/Core/ScreenStream.swift",
+      "upstream_sha256": "b548fb9d463fc6c961b4c9c3948ef550f58e41cfe8c37cb4d0616f6ef8c235f4"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/VideoCodec.swift",
+      "local": "Sources/LocalCarPlay/Core/VideoCodec.swift",
+      "upstream_sha256": "a0ac811eb6eed583a260401f36a34059b946ba9382f121bf4e02e6cd902f15c0"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Localization.swift",
+      "local": "Sources/LocalCarPlay/Core/Localization.swift",
+      "upstream_sha256": "445f852fa1335c818ac5b10fc7064fd3b273e63067df1abfc6635f0527fafb42"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Addition.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Addition.swift",
+      "upstream_sha256": "3844578b9ed01481d36aaad060892490b787b6344cba26af0dd8b70c034893be"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/BigInt.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/BigInt.swift",
+      "upstream_sha256": "75d8beca9644705a1238cf8264a575caf8e8bae567e1cc43bcd7cd4ee585c102"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/BigUInt.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/BigUInt.swift",
+      "upstream_sha256": "cb18978f29b9fa2a06ab574c22646543ef809ebe3e2bd5e52aee9b5384a72725"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Bitwise Ops.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Bitwise Ops.swift",
+      "upstream_sha256": "1f8cfe317305c3fe863a3dcbb7a1980fa9b386946034b7ed1ea2b7d19eaca1a7"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Codable.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Codable.swift",
+      "upstream_sha256": "cd14b68af4a13eef3c926e00b5003ad121c3cf56651aaf2266214b9d8d991465"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Comparable.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Comparable.swift",
+      "upstream_sha256": "b050cb4cc7d06370e7582f0daa5d716a1dee012fcd1e859251786b968898b0fd"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Data Conversion.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Data Conversion.swift",
+      "upstream_sha256": "bc1050a9195c0f4172bd1aff77c92065e1f006b8f62bb928f26663588d0c4c28"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Division.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Division.swift",
+      "upstream_sha256": "dcdc05fd86be2c9a64df83e5cfa4aea7b5288239d785bf8961ee62f22d102c44"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Exponentiation.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Exponentiation.swift",
+      "upstream_sha256": "c7d07e6442e415e73d35961cc0a30a22a3449716bf4c3a3ed126c1b48954c574"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Floating Point Conversion.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Floating Point Conversion.swift",
+      "upstream_sha256": "2445bca0f709cb03162e59284bb27d97e8c57805eaca9a5d44a18e3ddf74acba"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/GCD.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/GCD.swift",
+      "upstream_sha256": "b215224497def8493107c18c9deb5c1f1541c2fe8a8f4c814d76749b31b7df90"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Hashable.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Hashable.swift",
+      "upstream_sha256": "549bd2bc14d5738604d731c770d9b15606a9af3ab2467f4992185a6cf0646006"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Integer Conversion.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Integer Conversion.swift",
+      "upstream_sha256": "e42ebb39189653c1e4c489cff4e0f0023558d56b798735565f225f5b1f3e99f3"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Multiplication.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Multiplication.swift",
+      "upstream_sha256": "f16169e19685f313d0d5ec7c845d8faffa67b71daadccc8fc842efaba6398f83"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Prime Test.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Prime Test.swift",
+      "upstream_sha256": "ac3c08dd182892530dbf8a25df302ed1c389c7a1be846a1be16b0bf48cf8e9ea"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Random.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Random.swift",
+      "upstream_sha256": "1cb0f5b2a62e479bb1f18fa302c4aa5b78603a7de6da9f843b0b6795088b8bd8"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Shifts.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Shifts.swift",
+      "upstream_sha256": "aafafd376078df8d819eea83033763c5a85da9118525854213f2de287bde0008"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Square Root.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Square Root.swift",
+      "upstream_sha256": "47042e2b31f16a3182aa2c34ee978baebd2c26704a2dde5d7b6ea7aca0fea14a"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Strideable.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Strideable.swift",
+      "upstream_sha256": "f266c62ad009ade70475c34eaf4bd4851aef55ae95807768f3023f921e75056c"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/String Conversion.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/String Conversion.swift",
+      "upstream_sha256": "2baf2e565b5afd62cd484846416ee1a1144e2efc1b4a9f20235e5c5cb356ece5"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Subtraction.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Subtraction.swift",
+      "upstream_sha256": "109baeb5d8699886a17524ec309a08e97a63ef7ae81f50935eaed9f1c39f976c"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/Vendor/BigInt/Words and Bits.swift",
+      "local": "Sources/LocalCarPlay/Core/BigInt/Words and Bits.swift",
+      "upstream_sha256": "54d49458dd53619b6ff14077bf76cfa322d3bb154febba3c90f67ff6f52b669e"
+    },
+    {
+      "upstream": "App/DirectAccessoryTransport.h",
+      "local": "Sources/LocalCarPlay/Engine/DirectAccessoryTransport.h",
+      "upstream_sha256": "b3d486288a038d4339c8f403f91808828215b18d71faf28de370a6cb7bafa7dc"
+    },
+    {
+      "upstream": "App/DirectAccessoryTransport.m",
+      "local": "Sources/LocalCarPlay/Engine/DirectAccessoryTransport.m",
+      "upstream_sha256": "b675971f020fffaf216d995798df449b189d1206cab2bedb45037851b081bbac"
+    },
+    {
+      "upstream": "App/SameDeviceProbe.swift",
+      "local": "Sources/LocalCarPlay/Engine/SameDeviceProbe.swift",
+      "upstream_sha256": "7c506e0d5009620ad299749479448c5e52236e1b276701329a1ea18363e0ba1b"
+    },
+    {
+      "upstream": "App/CarPlayMediaSession.swift",
+      "local": "Sources/LocalCarPlay/Engine/CarPlayMediaSession.swift",
+      "upstream_sha256": "b32681fdb62b736dc6adb2b830d0a61bd7e803d25332d45bb4fb38ff59da6b82"
+    },
+    {
+      "upstream": "App/MediaSockets.swift",
+      "local": "Sources/LocalCarPlay/Engine/MediaSockets.swift",
+      "upstream_sha256": "1897c5a07ed1104a677808a2d73e70b1375f27f928e89d3f6b9651ca8119b7f7"
+    },
+    {
+      "upstream": "App/CarPlayAudio.swift",
+      "local": "Sources/LocalCarPlay/Engine/CarPlayAudio.swift",
+      "upstream_sha256": "14f88a93d1d2203053a349cccbfb6c8ec16b84d7887a0d138610b26401e07153"
+    },
+    {
+      "upstream": "App/CarPlayInfo.swift",
+      "local": "Sources/LocalCarPlay/Engine/CarPlayInfo.swift",
+      "upstream_sha256": "cb4af3702277655000abd4a323bca14da7550ebaa7373636bfc4e55b41b1962e"
+    },
+    {
+      "upstream": "App/CarPlayControls.swift",
+      "local": "Sources/LocalCarPlay/Engine/CarPlayControls.swift",
+      "upstream_sha256": "b1f58ab28998034f0c151be5d57e6793b0412aee2ed92679cade69373b648a46"
+    },
+    {
+      "upstream": "App/H264Surface.swift",
+      "local": "Sources/LocalCarPlay/Engine/H264Surface.swift",
+      "upstream_sha256": "5f027b90657388bb03264c3eb1c0f168ca985d189c90579e4ed89dee9c8d8a7f"
+    },
+    {
+      "upstream": "App/TailingH264Decoder.swift",
+      "local": "Sources/LocalCarPlay/Engine/TailingH264Decoder.swift",
+      "upstream_sha256": "e44417bb1405d2ad8c0325d8bbdd43ab4d2d4dd43983eb9807d554da3408440a"
+    },
+    {
+      "upstream": "App/AirPlayCredentials.swift",
+      "local": "Sources/LocalCarPlay/Engine/AirPlayCredentials.swift",
+      "upstream_sha256": "a84bc776d09683a76b838eb856c988978981b5a690c6deabd15dd46041f44dc4"
+    },
+    {
+      "upstream": "App/AccessoryIdentityStore.swift",
+      "local": "Sources/LocalCarPlay/Engine/AccessoryIdentityStore.swift",
+      "upstream_sha256": "4a91aa6313631535714aa77e339b7488e1bd8873b072d4413499eb2f989cb4b3"
+    },
+    {
+      "upstream": "Sources/TDSCarKitCore/BLEFrame.swift",
+      "local": "Sources/LocalCarPlay/Core/BLEFrame.swift",
+      "upstream_sha256": "b86a2858ee6a385ba0cff79992c7c7622f696d936b00db817f44c90a855fe66a"
+    },
+    {
+      "upstream": "Tests/TDSCarKitCoreTests/AccessoryMessagesTests.swift",
+      "local": "Tests/LocalCarPlayTests/AccessoryMessagesTests.swift",
+      "upstream_sha256": "bcaa1c898fceb3a4f5e00d7365b00138a18e8ddea979124050b32aab4e4a9abc"
+    },
+    {
+      "upstream": "Tests/TDSCarKitCoreTests/AudioStreamTests.swift",
+      "local": "Tests/LocalCarPlayTests/AudioStreamTests.swift",
+      "upstream_sha256": "ecd4e3245bedd89c09a4199ce59b74ed5f9882786eb804b9ae8b94dbfc6bb46d"
+    },
+    {
+      "upstream": "Tests/TDSCarKitCoreTests/PairingTests.swift",
+      "local": "Tests/LocalCarPlayTests/PairingTests.swift",
+      "upstream_sha256": "97e668c1d6cab53ee9ad43fcdf96ba123bd791a5265c8ea9ba8ed929b9c3976b"
+    },
+    {
+      "upstream": "Tests/TDSCarKitCoreTests/PairSetupTests.swift",
+      "local": "Tests/LocalCarPlayTests/PairSetupTests.swift",
+      "upstream_sha256": "2f805cc9b13fa0e5310e9899ade51aca71c89adc9fe955a02d28cc8f4a694fed"
+    },
+    {
+      "upstream": "Tests/TDSCarKitCoreTests/ProtocolTests.swift",
+      "local": "Tests/LocalCarPlayTests/ProtocolTests.swift",
+      "upstream_sha256": "c4cb7b2700faa8fb1e0d3e67f99500f016cf35056197859703a6aba850a11054"
+    },
+    {
+      "upstream": "Tests/TDSCarKitCoreTests/ScreenStreamTests.swift",
+      "local": "Tests/LocalCarPlayTests/ScreenStreamTests.swift",
+      "upstream_sha256": "53e6a769b894b8a7afa61f4a2923bb5706985effc7890593297e7193a368fa9c"
+    },
+    {
+      "upstream": "Tests/TDSCarKitCoreTests/SRPFixture.swift",
+      "local": "Tests/LocalCarPlayTests/SRPFixture.swift",
+      "upstream_sha256": "d2d4f39a85d51b3f8aa241898d469aa314451f6a4b1d0d38d166a961bf7bd9da"
+    },
+    {
+      "upstream": "App/BackgroundKeepAlive.swift",
+      "local": "Sources/LocalCarPlay/Engine/BackgroundKeepAlive.swift",
+      "upstream_sha256": "e8ecc6998651bc6d82b466bc9efbbf45bcbc0aef44ada64bf17c08c3e958f71d"
+    }
+  ]
+}

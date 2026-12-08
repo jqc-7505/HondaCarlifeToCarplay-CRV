@@ -1,0 +1,32 @@
+型格 CarLife 0.5.0 — local integration of CarWithin
+Upstream: https://github.com/xmz28/CarWithin (snapshot hash in UPSTREAM.json)
+
+Preserved: iAP2 accessory handshake; MFiSAP; SRP/Pair-Verify; encrypted RTSP,
+screen/audio parsers; HID descriptors; native video surface and H.264 decoder;
+BigInt (MIT), original GPL/AGPL notices and the upstream protocol tests.
+
+Changes: dedicated Keychain namespace; minimal local-only receiver instead of
+motorcycle/browser/BMS outputs; receiver configuration limited to H.264/720p;
+CarLife bridge with aspect-fit scaling and matching touch transform; bounded
+queues; separate preview/car-connection lifecycle; existing USB/Wi-Fi selector.
+VideoCodec's internal BitReader renamed to avoid collision with CarLifeKit.
+Audio stays with the phone/Bluetooth; no silent background keep-alive is used.
+H264Surface reports actual enqueued frames for display readiness checks.
+
+All combined application source is provided under AGPL-3.0-only; original
+per-file GPL and MIT notices remain. Build: python3 scripts/make_xcodeproj.py;
+then scripts/package_ipa.sh. See project docs for local signing and acceptance.
+
+Local accessory identity resources are not source-licensed code. Their provenance
+is the maintainer's public v1.0.10 IPA and its source-build instructions. They are
+used in this local test build, not committed as reusable source credentials.
+
+0.5.1 restores the upstream AirPlay Bonjour TXT/service publication and listener
+binding behavior. The peer acceptance filter and authenticated media guards remain.
+
+0.6.0: opt-in BackgroundKeepAlive is restored from upstream (default off),
+with a mixing silent session and no Now Playing writes. Local preview is paused
+while backgrounded; receiver/CarLife output keep their separate lifecycles.
+Added tested lateral-key routing/debounce, exact-host proxy merge tools,
+public NWPath gateway enumeration and passive HU feature-table diagnostics.
+No automatic lyric scraping, synthetic song titles or vehicle navigation injection.

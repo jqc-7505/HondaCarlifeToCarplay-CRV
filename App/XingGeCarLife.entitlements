@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- No capability is requested: the available provisioning profile is the wildcard
+	     <YOUR_TEAM_ID>.*, which carries no Hotspot or multicast entitlement. The app therefore
+	     never asks the system to join a network; the user joins the head unit's hotspot in
+	     Settings and the app probes the gateway by unicast. -->
+</dict>
+</plist>
