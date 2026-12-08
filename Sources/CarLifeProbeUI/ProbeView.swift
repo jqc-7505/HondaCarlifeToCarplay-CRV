@@ -19,7 +19,7 @@ public struct ProbeView: View {
                     path = [.settings, .connection]
                 } else { model.startProjection() }
             }
-            .navigationTitle("HongdaCarlifeToCarplay")
+            .navigationTitle("HondaCarlifeToCarplay")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

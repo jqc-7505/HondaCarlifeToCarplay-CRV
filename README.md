@@ -1,4 +1,4 @@
-# HongdaCarlifeToCarplay
+# HondaCarlifeToCarplay
 
 ![App icon](App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png)
 
@@ -14,7 +14,7 @@
 
 **0.9.10 (34)** · Bundle ID：`com.xingge.carlife.probe`
 
-- App 显示名称：`HongdaCarlifeToCarplay`
+- App 显示名称：`HondaCarlifeToCarplay`
 - 主屏图标：Honda Fun App 官方 SVG
 - 支持 USB 有线与 Wi-Fi 无线两条输出链路
 - 1280×720 视频输出
@@ -28,6 +28,12 @@
 - App Intents / 快捷指令：开始投屏、停止投屏、打开诊断
 - 启动后自动开始投屏；支持 USB 配件唤醒
 - 日志自动清理 2 天前内容，也可手动清空
+
+## 下载
+
+- [Releases](../../releases)：提供未签名 IPA 和 SHA256。
+- 未签名 IPA 需要用自己的 Apple ID / 开发证书重签后再安装；
+  仓库不会上传包含个人 Team ID、设备 UDID 的描述文件。
 
 ## 使用前准备
 
