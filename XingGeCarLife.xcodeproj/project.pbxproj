@@ -20,8 +20,8 @@
 		827324B0C908121C08F62754 /* EAVideoRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = B442955D78E0959DC66635D0 /* EAVideoRecovery.swift */; };
 		610DF23615C68C7F39108E41 /* Framing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D68C294F59AE61C8AF71E9 /* Framing.swift */; };
 		E28EF12E2C2308126A3DA08D /* Hotspot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA4BE8782B50F1851DED72E /* Hotspot.swift */; };
-		9CDA386C436D0CD5F5B747D8 /* IOWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EF5256B3BB383148AAB844 /* IOWorker.swift */; };
 		EAEA8B8C99F0D2CC95870981 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8A593254DB8BD6F2D67EBC /* Input.swift */; };
+		9CDA386C436D0CD5F5B747D8 /* IOWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EF5256B3BB383148AAB844 /* IOWorker.swift */; };
 		247812AA46F7D2F863CA8226 /* LinkRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9836623F9E304712B42136 /* LinkRecovery.swift */; };
 		31C95059515DF9586F6A6090 /* LocalRouting.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA126D61219B072B6C79858 /* LocalRouting.swift */; };
 		64E9B70BD4D3D9EF898F2822 /* LogFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14EA2335B990EDEF9AF2B5B /* LogFile.swift */; };
@@ -37,6 +37,7 @@
 		5086A89382C0D4AC0AD90096 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6810621319A68655FFA7195 /* Session.swift */; };
 		7E60DE122F937A1588CEEC64 /* StreamTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6553FD566EC6929A7C6D777 /* StreamTransport.swift */; };
 		FCD83BAB9861DB2819BFA5D8 /* Telemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E5A762F70CE7B000D6E5EC /* Telemetry.swift */; };
+		DACCA57AE56476D499E8685F /* VehicleProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E581F96A1CC6D5FA372B91 /* VehicleProfile.swift */; };
 		349EDC6DE7469AA03DEFF030 /* VideoEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E9513D1C83843142772314 /* VideoEncoder.swift */; };
 		8599FB500B9410D6D261DBF8 /* WiFiPathMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E456D903D08AD5E427381698 /* WiFiPathMonitor.swift */; };
 		A0BE6C4C40586FF1A15F8FDC /* WiFiProfiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72870B1C5FEE360574565708 /* WiFiProfiles.swift */; };
@@ -49,7 +50,6 @@
 		58890C13E340AE38E249A7AD /* AccessoryMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2EE9B5EB6E6DDDF66F0009 /* AccessoryMessages.swift */; };
 		325B0D86CE1927998412646F /* AnnexB.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCF2AA5B412203EFA8B8942 /* AnnexB.swift */; };
 		032D47611C8CA9F2B7029B89 /* AudioStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F440BF6CF80518951F3F71 /* AudioStream.swift */; };
-		FC3BC1F425FE25801161FE2A /* BLEFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9153DD83AB386C0A04E6B35 /* BLEFrame.swift */; };
 		2DB4D54CE2D52D26424C7002 /* Addition.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD60E2EFD79A983EA70C5C23 /* Addition.swift */; };
 		C7416711CFAE323F245FE45C /* BigInt.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A86ED5408D74DE96F5571E /* BigInt.swift */; };
 		F286C5CD23150A64D61A3C38 /* BigUInt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0443B6030A127A3615C7AE8A /* BigUInt.swift */; };
@@ -73,16 +73,17 @@
 		FC32BC979DD516E7FE8F0D71 /* Subtraction.swift in Sources */ = {isa = PBXBuildFile; fileRef = D305A33104D0226B15CE3EC2 /* Subtraction.swift */; };
 		9D56D444EEB3A7DDFE5C8999 /* Words and Bits.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4292B89481BBF6D43945972 /* Words and Bits.swift */; };
 		5844F9AF179056C27337BE33 /* Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DD7BD315D5880C4AAECB23 /* Binary.swift */; };
+		FC3BC1F425FE25801161FE2A /* BLEFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9153DD83AB386C0A04E6B35 /* BLEFrame.swift */; };
 		578F48B5635372461B45D69E /* CarPlayBonjourAdvertisement.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD52AC2D2A51EC25A22673EA /* CarPlayBonjourAdvertisement.swift */; };
 		D71F81081651A10243CF69F3 /* IAP2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C2ADE66A16342F4064EEB5 /* IAP2.swift */; };
 		3C06B982E79EF39ACECD6128 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1DED835176119FDC365C7F /* Localization.swift */; };
 		5E63F2395D861A591B8DF99B /* MFiSAP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFD941D8709D9332FDDB5BF /* MFiSAP.swift */; };
 		1B9FA3D76A4E81929FBDEF5B /* NowPlaying.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF69D39873A9927F6AC296A /* NowPlaying.swift */; };
 		209E5FA874C495CFA6E0D835 /* OPACK.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562969510AB5CB0B9B6DBC7A /* OPACK.swift */; };
-		A89EE500B1234C505EDAB977 /* PairSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E42E56E088B9D17140C728 /* PairSetup.swift */; };
 		3F0EE98875516535AA6576AE /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C86A5D895CB5CB2460712F /* Pairing.swift */; };
-		7A2D40ED9D5AFFDC10F20881 /* RTSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDC16FF257E27D55B6E4E37 /* RTSP.swift */; };
+		A89EE500B1234C505EDAB977 /* PairSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E42E56E088B9D17140C728 /* PairSetup.swift */; };
 		774E6A4162EE817E9B484D2C /* RouteGuidance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBEC0FA2D2F0BE1B7E153F2 /* RouteGuidance.swift */; };
+		7A2D40ED9D5AFFDC10F20881 /* RTSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDC16FF257E27D55B6E4E37 /* RTSP.swift */; };
 		E712EBDE66A0BF9FE95F76D7 /* ScreenStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC72D00346A700F8FF7BEF1 /* ScreenStream.swift */; };
 		DC40B694EEBB301569B0D02D /* VideoCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A392B8721E61A6702B2E141 /* VideoCodec.swift */; };
 		A5AE5143BF53E41F15139C1F /* TDSCarKitCrypto.c in Sources */ = {isa = PBXBuildFile; fileRef = D950F0931583E627E7BEEC87 /* TDSCarKitCrypto.c */; };
@@ -116,6 +117,7 @@
 		92C9D6116748008A08E9EC1C = {isa = PBXBuildFile; fileRef = 2E724982EB9D9E81D6ADA8D4; };
 		00A0304B66A64E17B7A6265A = {isa = PBXBuildFile; fileRef = 887C2B26D1645DF0B2FDA3F2; };
 		F616EC026A9388933F110D25 = {isa = PBXBuildFile; fileRef = BD84DAF23E7F5FEBD0301663; };
+		FCBAC85C0A60C71DABCC47FE = {isa = PBXBuildFile; fileRef = 9C9CD4F3FF8D092B00C8285A; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -133,8 +135,8 @@
 		B442955D78E0959DC66635D0 /* EAVideoRecovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/EAVideoRecovery.swift"; sourceTree = "<group>"; };
 		29D68C294F59AE61C8AF71E9 /* Framing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/Framing.swift"; sourceTree = "<group>"; };
 		5BA4BE8782B50F1851DED72E /* Hotspot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/Hotspot.swift"; sourceTree = "<group>"; };
-		38EF5256B3BB383148AAB844 /* IOWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/IOWorker.swift"; sourceTree = "<group>"; };
 		CC8A593254DB8BD6F2D67EBC /* Input.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/Input.swift"; sourceTree = "<group>"; };
+		38EF5256B3BB383148AAB844 /* IOWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/IOWorker.swift"; sourceTree = "<group>"; };
 		DD9836623F9E304712B42136 /* LinkRecovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/LinkRecovery.swift"; sourceTree = "<group>"; };
 		CAA126D61219B072B6C79858 /* LocalRouting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/LocalRouting.swift"; sourceTree = "<group>"; };
 		C14EA2335B990EDEF9AF2B5B /* LogFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/LogFile.swift"; sourceTree = "<group>"; };
@@ -150,6 +152,7 @@
 		E6810621319A68655FFA7195 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/Session.swift"; sourceTree = "<group>"; };
 		C6553FD566EC6929A7C6D777 /* StreamTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/StreamTransport.swift"; sourceTree = "<group>"; };
 		D9E5A762F70CE7B000D6E5EC /* Telemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/Telemetry.swift"; sourceTree = "<group>"; };
+		A8E581F96A1CC6D5FA372B91 /* VehicleProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/VehicleProfile.swift"; sourceTree = "<group>"; };
 		86E9513D1C83843142772314 /* VideoEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/VideoEncoder.swift"; sourceTree = "<group>"; };
 		E456D903D08AD5E427381698 /* WiFiPathMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/WiFiPathMonitor.swift"; sourceTree = "<group>"; };
 		72870B1C5FEE360574565708 /* WiFiProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/CarLifeKit/WiFiProfiles.swift"; sourceTree = "<group>"; };
@@ -162,7 +165,6 @@
 		8B2EE9B5EB6E6DDDF66F0009 /* AccessoryMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/AccessoryMessages.swift"; sourceTree = "<group>"; };
 		FFCF2AA5B412203EFA8B8942 /* AnnexB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/AnnexB.swift"; sourceTree = "<group>"; };
 		26F440BF6CF80518951F3F71 /* AudioStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/AudioStream.swift"; sourceTree = "<group>"; };
-		A9153DD83AB386C0A04E6B35 /* BLEFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/BLEFrame.swift"; sourceTree = "<group>"; };
 		DD60E2EFD79A983EA70C5C23 /* Addition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/BigInt/Addition.swift"; sourceTree = "<group>"; };
 		B5A86ED5408D74DE96F5571E /* BigInt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/BigInt/BigInt.swift"; sourceTree = "<group>"; };
 		0443B6030A127A3615C7AE8A /* BigUInt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/BigInt/BigUInt.swift"; sourceTree = "<group>"; };
@@ -186,16 +188,17 @@
 		D305A33104D0226B15CE3EC2 /* Subtraction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/BigInt/Subtraction.swift"; sourceTree = "<group>"; };
 		A4292B89481BBF6D43945972 /* Words and Bits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/BigInt/Words and Bits.swift"; sourceTree = "<group>"; };
 		39DD7BD315D5880C4AAECB23 /* Binary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/Binary.swift"; sourceTree = "<group>"; };
+		A9153DD83AB386C0A04E6B35 /* BLEFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/BLEFrame.swift"; sourceTree = "<group>"; };
 		DD52AC2D2A51EC25A22673EA /* CarPlayBonjourAdvertisement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/CarPlayBonjourAdvertisement.swift"; sourceTree = "<group>"; };
 		53C2ADE66A16342F4064EEB5 /* IAP2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/IAP2.swift"; sourceTree = "<group>"; };
 		3A1DED835176119FDC365C7F /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/Localization.swift"; sourceTree = "<group>"; };
 		3AFD941D8709D9332FDDB5BF /* MFiSAP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/MFiSAP.swift"; sourceTree = "<group>"; };
 		1CF69D39873A9927F6AC296A /* NowPlaying.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/NowPlaying.swift"; sourceTree = "<group>"; };
 		562969510AB5CB0B9B6DBC7A /* OPACK.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/OPACK.swift"; sourceTree = "<group>"; };
-		D9E42E56E088B9D17140C728 /* PairSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/PairSetup.swift"; sourceTree = "<group>"; };
 		54C86A5D895CB5CB2460712F /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/Pairing.swift"; sourceTree = "<group>"; };
-		7CDC16FF257E27D55B6E4E37 /* RTSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/RTSP.swift"; sourceTree = "<group>"; };
+		D9E42E56E088B9D17140C728 /* PairSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/PairSetup.swift"; sourceTree = "<group>"; };
 		1BBEC0FA2D2F0BE1B7E153F2 /* RouteGuidance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/RouteGuidance.swift"; sourceTree = "<group>"; };
+		7CDC16FF257E27D55B6E4E37 /* RTSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/RTSP.swift"; sourceTree = "<group>"; };
 		1AC72D00346A700F8FF7BEF1 /* ScreenStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/ScreenStream.swift"; sourceTree = "<group>"; };
 		5A392B8721E61A6702B2E141 /* VideoCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/LocalCarPlay/Core/VideoCodec.swift"; sourceTree = "<group>"; };
 		D950F0931583E627E7BEEC87 /* TDSCarKitCrypto.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Sources/LocalCarPlay/Crypto/TDSCarKitCrypto.c"; sourceTree = "<group>"; };
@@ -229,6 +232,7 @@
 		2E724982EB9D9E81D6ADA8D4 = {isa = PBXFileReference; lastKnownFileType = file; path = "ThirdParty/CarWithin/SOURCE-BUILD.md"; sourceTree = "<group>"; };
 		887C2B26D1645DF0B2FDA3F2 = {isa = PBXFileReference; lastKnownFileType = file; path = "ThirdParty/CarWithin/THIRD_PARTY_NOTICES.txt"; sourceTree = "<group>"; };
 		BD84DAF23E7F5FEBD0301663 = {isa = PBXFileReference; lastKnownFileType = file; path = "LICENSE"; sourceTree = "<group>"; };
+		9C9CD4F3FF8D092B00C8285A = {isa = PBXFileReference; lastKnownFileType = file; path = "NOTICE.md"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -266,8 +270,8 @@
 				B442955D78E0959DC66635D0 /* EAVideoRecovery.swift */,
 				29D68C294F59AE61C8AF71E9 /* Framing.swift */,
 				5BA4BE8782B50F1851DED72E /* Hotspot.swift */,
-				38EF5256B3BB383148AAB844 /* IOWorker.swift */,
 				CC8A593254DB8BD6F2D67EBC /* Input.swift */,
+				38EF5256B3BB383148AAB844 /* IOWorker.swift */,
 				DD9836623F9E304712B42136 /* LinkRecovery.swift */,
 				CAA126D61219B072B6C79858 /* LocalRouting.swift */,
 				C14EA2335B990EDEF9AF2B5B /* LogFile.swift */,
@@ -283,6 +287,7 @@
 				E6810621319A68655FFA7195 /* Session.swift */,
 				C6553FD566EC6929A7C6D777 /* StreamTransport.swift */,
 				D9E5A762F70CE7B000D6E5EC /* Telemetry.swift */,
+				A8E581F96A1CC6D5FA372B91 /* VehicleProfile.swift */,
 				86E9513D1C83843142772314 /* VideoEncoder.swift */,
 				E456D903D08AD5E427381698 /* WiFiPathMonitor.swift */,
 				72870B1C5FEE360574565708 /* WiFiProfiles.swift */,
@@ -295,7 +300,6 @@
 				8B2EE9B5EB6E6DDDF66F0009 /* AccessoryMessages.swift */,
 				FFCF2AA5B412203EFA8B8942 /* AnnexB.swift */,
 				26F440BF6CF80518951F3F71 /* AudioStream.swift */,
-				A9153DD83AB386C0A04E6B35 /* BLEFrame.swift */,
 				DD60E2EFD79A983EA70C5C23 /* Addition.swift */,
 				B5A86ED5408D74DE96F5571E /* BigInt.swift */,
 				0443B6030A127A3615C7AE8A /* BigUInt.swift */,
@@ -319,16 +323,17 @@
 				D305A33104D0226B15CE3EC2 /* Subtraction.swift */,
 				A4292B89481BBF6D43945972 /* Words and Bits.swift */,
 				39DD7BD315D5880C4AAECB23 /* Binary.swift */,
+				A9153DD83AB386C0A04E6B35 /* BLEFrame.swift */,
 				DD52AC2D2A51EC25A22673EA /* CarPlayBonjourAdvertisement.swift */,
 				53C2ADE66A16342F4064EEB5 /* IAP2.swift */,
 				3A1DED835176119FDC365C7F /* Localization.swift */,
 				3AFD941D8709D9332FDDB5BF /* MFiSAP.swift */,
 				1CF69D39873A9927F6AC296A /* NowPlaying.swift */,
 				562969510AB5CB0B9B6DBC7A /* OPACK.swift */,
-				D9E42E56E088B9D17140C728 /* PairSetup.swift */,
 				54C86A5D895CB5CB2460712F /* Pairing.swift */,
-				7CDC16FF257E27D55B6E4E37 /* RTSP.swift */,
+				D9E42E56E088B9D17140C728 /* PairSetup.swift */,
 				1BBEC0FA2D2F0BE1B7E153F2 /* RouteGuidance.swift */,
+				7CDC16FF257E27D55B6E4E37 /* RTSP.swift */,
 				1AC72D00346A700F8FF7BEF1 /* ScreenStream.swift */,
 				5A392B8721E61A6702B2E141 /* VideoCodec.swift */,
 				D950F0931583E627E7BEEC87 /* TDSCarKitCrypto.c */,
@@ -362,6 +367,7 @@
 				2E724982EB9D9E81D6ADA8D4,
 				887C2B26D1645DF0B2FDA3F2,
 				BD84DAF23E7F5FEBD0301663,
+				9C9CD4F3FF8D092B00C8285A,
 			);
 			path = ".";
 			sourceTree = "<group>";
@@ -435,6 +441,7 @@
 				92C9D6116748008A08E9EC1C,
 				00A0304B66A64E17B7A6265A,
 				F616EC026A9388933F110D25,
+				FCBAC85C0A60C71DABCC47FE,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -458,8 +465,8 @@
 				827324B0C908121C08F62754 /* EAVideoRecovery.swift in Sources */,
 				610DF23615C68C7F39108E41 /* Framing.swift in Sources */,
 				E28EF12E2C2308126A3DA08D /* Hotspot.swift in Sources */,
-				9CDA386C436D0CD5F5B747D8 /* IOWorker.swift in Sources */,
 				EAEA8B8C99F0D2CC95870981 /* Input.swift in Sources */,
+				9CDA386C436D0CD5F5B747D8 /* IOWorker.swift in Sources */,
 				247812AA46F7D2F863CA8226 /* LinkRecovery.swift in Sources */,
 				31C95059515DF9586F6A6090 /* LocalRouting.swift in Sources */,
 				64E9B70BD4D3D9EF898F2822 /* LogFile.swift in Sources */,
@@ -475,6 +482,7 @@
 				5086A89382C0D4AC0AD90096 /* Session.swift in Sources */,
 				7E60DE122F937A1588CEEC64 /* StreamTransport.swift in Sources */,
 				FCD83BAB9861DB2819BFA5D8 /* Telemetry.swift in Sources */,
+				DACCA57AE56476D499E8685F /* VehicleProfile.swift in Sources */,
 				349EDC6DE7469AA03DEFF030 /* VideoEncoder.swift in Sources */,
 				8599FB500B9410D6D261DBF8 /* WiFiPathMonitor.swift in Sources */,
 				A0BE6C4C40586FF1A15F8FDC /* WiFiProfiles.swift in Sources */,
@@ -487,7 +495,6 @@
 				58890C13E340AE38E249A7AD /* AccessoryMessages.swift in Sources */,
 				325B0D86CE1927998412646F /* AnnexB.swift in Sources */,
 				032D47611C8CA9F2B7029B89 /* AudioStream.swift in Sources */,
-				FC3BC1F425FE25801161FE2A /* BLEFrame.swift in Sources */,
 				2DB4D54CE2D52D26424C7002 /* Addition.swift in Sources */,
 				C7416711CFAE323F245FE45C /* BigInt.swift in Sources */,
 				F286C5CD23150A64D61A3C38 /* BigUInt.swift in Sources */,
@@ -511,16 +518,17 @@
 				FC32BC979DD516E7FE8F0D71 /* Subtraction.swift in Sources */,
 				9D56D444EEB3A7DDFE5C8999 /* Words and Bits.swift in Sources */,
 				5844F9AF179056C27337BE33 /* Binary.swift in Sources */,
+				FC3BC1F425FE25801161FE2A /* BLEFrame.swift in Sources */,
 				578F48B5635372461B45D69E /* CarPlayBonjourAdvertisement.swift in Sources */,
 				D71F81081651A10243CF69F3 /* IAP2.swift in Sources */,
 				3C06B982E79EF39ACECD6128 /* Localization.swift in Sources */,
 				5E63F2395D861A591B8DF99B /* MFiSAP.swift in Sources */,
 				1B9FA3D76A4E81929FBDEF5B /* NowPlaying.swift in Sources */,
 				209E5FA874C495CFA6E0D835 /* OPACK.swift in Sources */,
-				A89EE500B1234C505EDAB977 /* PairSetup.swift in Sources */,
 				3F0EE98875516535AA6576AE /* Pairing.swift in Sources */,
-				7A2D40ED9D5AFFDC10F20881 /* RTSP.swift in Sources */,
+				A89EE500B1234C505EDAB977 /* PairSetup.swift in Sources */,
 				774E6A4162EE817E9B484D2C /* RouteGuidance.swift in Sources */,
+				7A2D40ED9D5AFFDC10F20881 /* RTSP.swift in Sources */,
 				E712EBDE66A0BF9FE95F76D7 /* ScreenStream.swift in Sources */,
 				DC40B694EEBB301569B0D02D /* VideoCodec.swift in Sources */,
 				A5AE5143BF53E41F15139C1F /* TDSCarKitCrypto.c in Sources */,

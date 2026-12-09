@@ -19,6 +19,7 @@ final class CarLifeWiredLink: NSObject, StreamDelegate, CarLifeSessionHost {
     weak var delegate: CarLifeServerDelegate?
     private let declaredProtocols: [String]
     private let audioRoute: CarLifeAudioRoute
+    private let usbProtocolPreference: CarLifeUSBProtocolPreference
     private let audioInbox = CarLifeVideoGate()
     private var audioDropped = 0
     private let pipeline = CarLifePipelineStats()
@@ -54,9 +55,11 @@ final class CarLifeWiredLink: NSObject, StreamDelegate, CarLifeSessionHost {
 
     init(declaredProtocols: [String] = Bundle.main.object(
         forInfoDictionaryKey: "UISupportedExternalAccessoryProtocols"
-    ) as? [String] ?? [], audioRoute: CarLifeAudioRoute = .bluetooth) {
+    ) as? [String] ?? [], audioRoute: CarLifeAudioRoute = .bluetooth,
+         usbProtocolPreference: CarLifeUSBProtocolPreference = CarLifeVehicleProfileStore.usbProtocolPreference()) {
         self.declaredProtocols = declaredProtocols
         self.audioRoute = audioRoute
+        self.usbProtocolPreference = usbProtocolPreference
         super.init()
     }
 
@@ -108,7 +111,7 @@ final class CarLifeWiredLink: NSObject, StreamDelegate, CarLifeSessionHost {
         RunLoop.current.add(timer, forMode: .common)
         self.timer = timer
         publish(.listening, reason: "插入车机数据口；若出现本 App 的通信提示，请点允许")
-        log("wired_started declared_protocols=\(declaredProtocols)")
+        log("wired_started declared_protocols=\(declaredProtocols) vehicle=\(CarLifeVehicleProfileStore.profile().rawValue) protocol_preference=\(usbProtocolPreference.rawValue) video_tier=\(CarLifeVehicleProfileStore.videoTier().rawValue)")
         scan()
     }
 
@@ -143,7 +146,9 @@ final class CarLifeWiredLink: NSObject, StreamDelegate, CarLifeSessionHost {
             for item in accessories { log("wired_accessory name=\(item.name) reported_protocols=\(item.protocolStrings)") }
         }
         guard let found = accessories.first(where: {
-            !CarLifeAccessoryProtocols.matching(declared: declaredProtocols, reported: $0.protocolStrings).isEmpty
+            !CarLifeAccessoryProtocols.matching(declared: declaredProtocols,
+                                               reported: $0.protocolStrings,
+                                               preference: self.usbProtocolPreference).isEmpty
         }) else {
             publish(.listening, reason: CarLifeWiredDiagnostics.waitingReason(
                 accessoryCount: accessories.count, hasMatch: false, elapsed: now - startedAt))
@@ -151,7 +156,9 @@ final class CarLifeWiredLink: NSObject, StreamDelegate, CarLifeSessionHost {
         }
         if candidateID != found.connectionID { attempts = 0; candidateID = found.connectionID }
         attempts += 1
-        let matches = CarLifeAccessoryProtocols.matching(declared: declaredProtocols, reported: found.protocolStrings)
+        let matches = CarLifeAccessoryProtocols.matching(declared: declaredProtocols,
+                                                        reported: found.protocolStrings,
+                                                        preference: usbProtocolPreference)
         // This is this app's attempt order, not iOS's choice of which app to launch.
         log("wired_accessory name=\(found.name) reported_protocols=\(found.protocolStrings) attempt=\(attempts) will_try=\(matches)")
         var openedAny = false

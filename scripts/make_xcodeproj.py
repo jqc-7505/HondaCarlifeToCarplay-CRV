@@ -119,7 +119,9 @@ def generate() -> str:
 
     resources = [ROOT / "App/Assets.xcassets"]
     resources += sorted(p for d in ("App/LocalIdentity", "ThirdParty") for p in (ROOT / d).rglob("*") if p.is_file() and p.name not in ("LICENSE", "UPSTREAM.json"))
-    resources += [ROOT / "LICENSE"]
+    # AGPL-3.0 §6: ship both the license and the modified-version notice with
+    # every distributed binary. Added by the CR-V fork (2026-12-09).
+    resources += [ROOT / "LICENSE", ROOT / "NOTICE.md"]
     for path in resources:
         rel = path.relative_to(ROOT).as_posix()
         file_id, build_id = ident("file:" + rel), ident("build:" + rel)

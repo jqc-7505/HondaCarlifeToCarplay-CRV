@@ -58,6 +58,36 @@ final class ProbeModel: NSObject, ObservableObject {
         didSet { defaults.set(detailedLogging, forKey: "detailedLogging"); diagnosticPolicy.detailed = detailedLogging }
     }
     @Published private(set) var diagnosticsVisible = false
+
+    /// Vehicle preset, video tier and EA protocol ordering. These take effect on
+    /// the NEXT session: changing a setting never tears down a running link.
+    /// `restoringVehicleSettings` suppresses the didSet writers during init so a
+    /// saved manual protocol override is not erased on launch.
+    private var restoringVehicleSettings = true
+    @Published var vehicleProfile: CarLifeVehicleProfile = .integra2023 {
+        didSet {
+            guard !restoringVehicleSettings else { return }
+            CarLifeVehicleProfileStore.setProfile(vehicleProfile, defaults)
+        }
+    }
+    @Published var videoTier: CarLifeVideoTier = .hd720p30 {
+        didSet {
+            guard !restoringVehicleSettings else { return }
+            CarLifeVehicleProfileStore.setVideoTier(videoTier, defaults)
+        }
+    }
+    @Published var usbProtocolPreference: CarLifeUSBProtocolPreference = .documentedFirst {
+        didSet {
+            guard !restoringVehicleSettings else { return }
+            // Equal to the preset means "follow preset": drop any explicit override.
+            CarLifeVehicleProfileStore.setUSBProtocolPreference(
+                usbProtocolPreference == vehicleProfile.usbProtocolPreference
+                    ? nil : usbProtocolPreference, defaults)
+        }
+    }
+    /// Human-readable summary for the projection home label.
+    var videoSummary: String { videoTier.title }
+
     @Published var audioRoute: CarLifeAudioRoute = .bluetooth {
         didSet {
             defaults.set(audioRoute.rawValue, forKey: "audio.output.route")
@@ -247,6 +277,12 @@ final class ProbeModel: NSObject, ObservableObject {
         usbLyricWidth = savedLyricWidth == 0
             ? CarLifeLyricMarquee.defaultWidth : max(4, min(24, savedLyricWidth))
         diagnosticPolicy.detailed = detailedLogging
+        // Restore the vehicle preset after every other setting; the didSet writers
+        // are suppressed so a saved manual protocol override survives launch.
+        vehicleProfile = CarLifeVehicleProfileStore.profile(defaults)
+        videoTier = CarLifeVehicleProfileStore.videoTier(defaults)
+        usbProtocolPreference = CarLifeVehicleProfileStore.usbProtocolPreference(defaults)
+        restoringVehicleSettings = false
         #if DEBUG
         // An environment override wins so the simulator can be scripted without the UI.
         forceNativeV2 = CarLifeConfig.forceNativeV2FromEnvironment()
@@ -352,7 +388,7 @@ final class ProbeModel: NSObject, ObservableObject {
         }
         // Preserve the previous drive on disk without restoring a live log list to the home UI.
         log("app_version=\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") ?? "?") mode=\(mode.rawValue) source=local_carplay")
-        log("driving_policy output=1280x720 background_enabled=\(backgroundEnabled) usb_video=passthrough_if_matching")
+        log("driving_policy vehicle=\(vehicleProfile.rawValue) output=\(videoTier.width)x\(videoTier.height) fps=\(videoTier.fps) protocol_preference=\(usbProtocolPreference.rawValue) background_enabled=\(backgroundEnabled) usb_video=passthrough_if_matching")
         log("wifi_profiles_loaded count=\(wifiProfiles.count) selected=\(selectedWiFiProfileID != nil)")
         DispatchQueue.global(qos: .utility).async { [weak self] in
             let check = WiFiCredentials.checkPersistence()
@@ -463,7 +499,8 @@ final class ProbeModel: NSObject, ObservableObject {
                 // catch called stop(), which tore down the accessory session too. The accessory
                 // session is the transport the Honda head unit actually answers, so it must
                 // start regardless of whether the tethering listeners could bind.
-                let link = CarLifeWiredLink(audioRoute: audioRoute)
+                let link = CarLifeWiredLink(audioRoute: audioRoute,
+                                            usbProtocolPreference: usbProtocolPreference)
                 link.delegate = accessoryObserver
                 wired = link
                 carPlay.audioBridge.setSink { [weak link] lane, bytes, stamp in
@@ -479,6 +516,7 @@ final class ProbeModel: NSObject, ObservableObject {
                 do {
                     var config = CarLifeConfig()
                     config.connectType = 2
+                    CarLifeDrivingPolicy.applyVideoTier(to: &config, defaults: defaults)
                     #if DEBUG
                     config.forceNativeV2 = forceNativeV2
                     #endif
@@ -500,6 +538,7 @@ final class ProbeModel: NSObject, ObservableObject {
                 discovery = "有线：USB 配件会话 + 共享网络监听，无需填写 IP" + listenerNote
             case .wireless:
                 var config = CarLifeConfig()
+                CarLifeDrivingPolicy.applyVideoTier(to: &config, defaults: defaults)
                 #if DEBUG
                 config.forceNativeV2 = forceNativeV2
                 #endif

@@ -50,16 +50,39 @@ enum CarLifeAccessoryProtocols {
     /// attempted in. This order affects sessions opened by THIS app, not which app iOS
     /// launches on insertion. A prompt naming Baidu is not authorization for this app.
     static func matching(declared: [String], reported: [String]) -> [String] {
-        prioritised(declared.filter { reported.contains($0) })
+        matching(declared: declared, reported: reported, preference: .documentedFirst)
+    }
+
+    /// Preset-aware overload. The default call above stays byte-identical to the
+    /// upstream behaviour so existing protocol tests remain valid.
+    static func matching(declared: [String], reported: [String],
+                         preference: CarLifeUSBProtocolPreference) -> [String] {
+        prioritised(declared.filter { reported.contains($0) }, preference: preference)
     }
 
     /// Documented CarLife protocol first; keep old candidates as exact-match fallbacks.
     static func prioritised(_ protocols: [String]) -> [String] {
+        prioritised(protocols, preference: .documentedFirst)
+    }
+
+    /// `hondaFirst` puts every Honda-specific string ahead of the documented
+    /// CarLife protocol. It never invents a protocol: callers still filter by the
+    /// accessory's reported strings and the Info.plist declarations.
+    static func prioritised(_ protocols: [String],
+                            preference: CarLifeUSBProtocolPreference) -> [String] {
         func rank(_ name: String) -> Int {
-            if name == vehicleProtocol { return 0 }
-            if name.contains("honda") { return 1 }
-            if name.hasSuffix(".iphone") || name.hasSuffix(".ios") { return 2 }
-            return 3
+            switch preference {
+            case .hondaFirst:
+                if name.contains("honda") { return 0 }
+                if name == vehicleProtocol { return 1 }
+                if name.hasSuffix(".iphone") || name.hasSuffix(".ios") { return 2 }
+                return 3
+            case .documentedFirst:
+                if name == vehicleProtocol { return 0 }
+                if name.contains("honda") { return 1 }
+                if name.hasSuffix(".iphone") || name.hasSuffix(".ios") { return 2 }
+                return 3
+            }
         }
         var seen = Set<String>()
         return protocols
@@ -78,7 +101,7 @@ enum CarLifeWiredDiagnostics {
     static func waitingReason(accessoryCount: Int, hasMatch: Bool, elapsed: Double) -> String {
         if accessoryCount == 0 {
             return elapsed < 10 ? "等待 iOS 提供 USB 配件，请插入车机 CarLife 数据口"
-                : "iOS 尚未提供可通信的 USB 配件。若刚打开百度 CarLife+，请返回型格CarLife，重新插拔并保持本 App 前台。"
+                : "iOS 尚未提供可通信的 USB 配件。若刚打开百度 CarLife+，请先断开它的车机连接，返回本 App，重新插拔并保持前台。"
         }
         if !hasMatch { return "USB 配件可见，但通信协议尚未匹配；等待认证，详情已记录到日志" }
         return "USB 配件可见，等待本 App 打开通信会话；若百度 App 已连接，请先断开后重新插拔"

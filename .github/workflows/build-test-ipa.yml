@@ -1,0 +1,141 @@
+# 云端跑 Swift 测试并编译未签名 IPA（AGPL-3.0-only 派生版）
+#
+# 触发：Actions 页面手动 Run workflow，或推送 v* 标签。
+# 产物：HondaCarlifeToCarplay-CRV-unsigned-IPA（IPA + SOURCE-INFO.txt）
+#
+# 说明：本工作流只使用仓库内公开的构建脚本，不含任何证书、描述文件、
+# Team ID、设备 UDID 或 MFi 身份材料。AGPL 合规声明见 NOTICE.md。
+
+name: Build and Test (CR-V edition)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-test-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Swift tests + unsigned IPA
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode and show toolchain
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          echo "== Xcode =="
+          xcodebuild -version
+          echo "== Swift =="
+          swift --version
+          echo "== Python =="
+          python3 --version
+          echo "== Host architecture =="
+          uname -m
+          echo "== Commit =="
+          git rev-parse HEAD
+
+      # ---------- 测试 1：工程自带的 Python 单元测试 ----------
+      - name: Python unit tests
+        run: python3 -m unittest discover -s Tests/Python -p "test_*.py" -v
+
+      # ---------- 测试 2：Swift host 协议测试（24 组，含本分支新增的 VehicleProfileTests） ----------
+      # run_tests.sh 用 swiftc 编译整个 CarLifeKit 并运行自带 Harness，
+      # 输出 "PASSED: <n>" 与 "RESULT: ALL TESTS PASSED"。
+      - name: Swift host protocol tests (CarLifeKit)
+        run: ./scripts/run_tests.sh
+
+      # ---------- 测试 3：Swift LocalCarPlay 测试（不依赖 MFi 身份的子集） ----------
+      # 完整套件的 LocalIdentityResourceTests 需要自备身份三件套，公开仓库不含身份，
+      # 因此用 --bonjour-only 跑不依赖身份的子集；备好身份后在本地可跑完整套件。
+      - name: Swift LocalCarPlay tests (identity-free subset)
+        run: ./scripts/run_carplay_tests.sh --bonjour-only
+
+      # ---------- 生成 Xcode 工程 ----------
+      # make_xcodeproj.py 用 rglob 收集 Sources/ + App/ 下全部 .swift/.m/.c，
+      # 新增的 VehicleProfile.swift 会自动进入编译目标；并把 LICENSE 与 NOTICE.md
+      # 作为资源打进 App（AGPL §6）。
+      - name: Generate Xcode project
+        run: |
+          python3 scripts/make_xcodeproj.py
+          grep -c "VehicleProfile.swift" XingGeCarLife.xcodeproj/project.pbxproj
+          grep -c "NOTICE.md" XingGeCarLife.xcodeproj/project.pbxproj
+
+      # ---------- 编译：未签名 device app ----------
+      # 不在命令行传部署目标参数：工程脚本已按 target 设好 iOS 17.0，
+      # 命令行全局覆盖会破坏各 target 各自的部署目标。
+      - name: Build unsigned device app (xcodebuild)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project XingGeCarLife.xcodeproj \
+            -scheme XingGeCarLife \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      # ---------- 打包 IPA + AGPL 溯源信息 ----------
+      - name: Package IPA and source provenance
+        run: |
+          set -euo pipefail
+          APP="$(find build/ios/Build/Products/Release-iphoneos -maxdepth 1 -name 'XingGeCarLife.app' -print -quit)"
+          test -n "$APP" || { echo "::error::xcodebuild 未产出 .app"; exit 1; }
+          echo "APP=$APP"
+
+          mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/
+          cd build/ipa
+          ditto -c -k --norsrc --keepParent Payload ../HondaCarlifeToCarplay-CRV-unsigned.ipa
+          cd ../..
+
+          SHA="$(git rev-parse HEAD)"
+          cat > build/SOURCE-INFO.txt <<INFO
+          HondaCarlifeToCarplay - CR-V adaptation fork (unsigned IPA)
+          License          : AGPL-3.0-only (see LICENSE and NOTICE.md in this repository)
+          Upstream         : https://github.com/huaungwj/HondaCarlifeToCarplay (v0.9.10)
+          Second upstream  : https://github.com/xmz28/CarWithin
+          This repository  : https://github.com/jqc-7505/HondaCarlifeToCarplay-CRV
+          Build commit     : $SHA
+          Build date (UTC) : $(date -u '+%Y-%m-%dT%H:%M:%SZ')
+          Workflow         : .github/workflows/build-test-ipa.yml
+          Corresponding Source: https://github.com/jqc-7505/HondaCarlifeToCarplay-CRV/tree/$SHA
+          Modifications    : see NOTICE.md and docs/CR-V-2023-适配检查.md
+          Signing          : UNSIGNED. No certificate, provisioning profile or Team ID included.
+          MFi identity     : NOT bundled. App/LocalIdentity contains documentation only.
+          Trademarks       : Not affiliated with, endorsed by, or certified by Honda, Baidu or Apple.
+          INFO
+
+          echo "== IPA =="
+          ls -lh build/HondaCarlifeToCarplay-CRV-unsigned.ipa
+          shasum -a 256 build/HondaCarlifeToCarplay-CRV-unsigned.ipa
+          echo "== IPA 结构（前 15 行） =="
+          unzip -l build/HondaCarlifeToCarplay-CRV-unsigned.ipa | sed -n '1,15p'
+          echo "== 包内许可文件 =="
+          unzip -l build/HondaCarlifeToCarplay-CRV-unsigned.ipa | grep -E "LICENSE|NOTICE" || true
+          echo "== 溯源信息 =="
+          cat build/SOURCE-INFO.txt
+
+      - name: Upload IPA and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: HondaCarlifeToCarplay-CRV-unsigned-IPA
+          path: |
+            build/HondaCarlifeToCarplay-CRV-unsigned.ipa
+            build/SOURCE-INFO.txt
+          retention-days: 30
+          if-no-files-found: error

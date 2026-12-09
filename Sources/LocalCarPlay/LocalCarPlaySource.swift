@@ -23,6 +23,10 @@ final class LocalCarPlaySource: ObservableObject {
     @Published private(set) var previewIsPaused = false
     private var run = UUID()
     private var address = ""
+    /// Source picture of the current run. Kept in sync with ReceiverConfiguration
+    /// so reverse touch mapping uses the same size as the encoded frames.
+    private var sourceWidth = CarLifeVideoTier.hd720p30.width
+    private var sourceHeight = CarLifeVideoTier.hd720p30.height
     private var totalFrames = 0
     private var readinessPolling = false
     /// Bounded restart budget. A successful picture clears it.
@@ -70,6 +74,12 @@ final class LocalCarPlaySource: ObservableObject {
         do {
             guard let address = ReceiverConfiguration.wifiIPv4Address() else { throw SourceStartError.wifiUnavailable }
             var config = ReceiverConfiguration(address: address, ssid: ssid, password: password, deviceID: ReceiverConfiguration.persistentDeviceID())
+            let tier = CarLifeVehicleProfileStore.videoTier()
+            config.width = tier.width
+            config.height = tier.height
+            config.maxFPS = tier.fps
+            sourceWidth = tier.width
+            sourceHeight = tier.height
             config.wifiChannel = channel
             config.audioEnabled = audioRoute == .usbPCM
             probe.nowPlayingEnabled = config.audioEnabled
@@ -151,7 +161,7 @@ final class LocalCarPlaySource: ObservableObject {
                 } else { self.stopped(.accessoryFailed(message)) }
             }
             receiver.start(configuration: config, identity: identity)
-            onLog?("carplay_source_start size=1280x720 fps=30 channel=\(channel) audio=\(config.audioEnabled ? "usb_pcm" : "phone")")
+            onLog?("carplay_source_start size=\(config.width)x\(config.height) fps=\(config.maxFPS) channel=\(channel) audio=\(config.audioEnabled ? "usb_pcm" : "phone") tier=\(tier.rawValue)")
             DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak self] in
                 guard let self, self.run == epoch, self.isActive, !self.isReady else { return }
                 self.stopped(.noVideoTimeout)
@@ -317,7 +327,7 @@ final class LocalCarPlaySource: ObservableObject {
         } else { keepAlive.stop(); backgroundIsRunning = false }
     }
     func carTouches(_ contacts: [CarLifeTouchContact], width: Int, height: Int) {
-        let geometry = CarLifeProjectionGeometry(sourceWidth: 1280, sourceHeight: 720, outputWidth: width, outputHeight: height)
+        let geometry = CarLifeProjectionGeometry(sourceWidth: sourceWidth, sourceHeight: sourceHeight, outputWidth: width, outputHeight: height)
         let points = contacts.filter(\.pressed).compactMap { contact -> TouchPoint? in
             guard let p = geometry.sourcePoint(x: contact.x, y: contact.y) else { return nil }
             return TouchPoint(id: contact.id, x: p.x, y: p.y)

@@ -9,7 +9,7 @@ public struct ProbeView: View {
     @State private var path: [Page] = []
     @State private var confirmClear = false
     @State private var confirmWiFiDelete = false
-    private enum Page: Hashable { case settings, connection, navigation, steering, diagnostics, proxy }
+    private enum Page: Hashable { case settings, vehicle, connection, navigation, steering, diagnostics, proxy }
     public init() {}
 
     public var body: some View {
@@ -33,6 +33,7 @@ public struct ProbeView: View {
             .navigationDestination(for: Page.self) { page in
                 switch page {
                 case .settings: settings
+                case .vehicle: vehicleSettings
                 case .connection: connectionSettings
                 case .navigation: navigationSettings
                 case .steering: steeringSettings
@@ -49,6 +50,7 @@ public struct ProbeView: View {
             #if DEBUG
             let args = ProcessInfo.processInfo.arguments
             if args.contains("--preview-settings") { path = [.settings] }
+            if args.contains("--preview-vehicle") { path = [.settings, .vehicle] }
             if args.contains("--preview-connection-settings") { path = [.settings, .connection] }
             if args.contains("--preview-steering") { path = [.settings, .steering] }
             if args.contains("--preview-diagnostics") { path = [.settings, .diagnostics] }
@@ -85,6 +87,7 @@ public struct ProbeView: View {
     private var settings: some View {
         Form {
             Section {
+                NavigationLink(value: Page.vehicle) { Label("车型与画面", systemImage: "car.side") }
                 NavigationLink(value: Page.connection) { Label("连接设置", systemImage: "cable.connector") }
                 NavigationLink(value: Page.navigation) { Label("仪表导航", systemImage: "arrow.triangle.turn.up.right.diamond") }
                 NavigationLink(value: Page.steering) { Label("方向盘与音乐", systemImage: "steeringwheel") }
@@ -123,12 +126,67 @@ public struct ProbeView: View {
             }
             Section {
                 LabeledContent("版本", value: version)
-                LabeledContent("USB 画面", value: "1280 × 720")
+                LabeledContent("画面档位", value: model.videoTier.title)
                 LabeledContent("音频方案", value: model.audioRoute.title)
-            } footer: { Text("型格 · Honda CONNECT 3.0") }
+            } footer: { Text(model.vehicleProfile.headUnit) }
         }
         .navigationTitle("设置").navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("settings.page")
+    }
+
+    /// Vehicle preset, picture tier and EA protocol ordering. Every change is
+    /// persisted but only read when the next session starts, so a settings edit
+    /// cannot interrupt a drive.
+    private var vehicleSettings: some View {
+        Form {
+            Section {
+                Picker("车型档位", selection: Binding(
+                    get: { model.vehicleProfile },
+                    set: { newProfile in
+                        model.vehicleProfile = newProfile
+                        model.usbProtocolPreference = newProfile.usbProtocolPreference
+                    })) {
+                    ForEach(CarLifeVehicleProfile.allCases, id: \.rawValue) { profile in
+                        Text(profile.displayName).tag(profile)
+                    }
+                }.accessibilityIdentifier("settings.vehicle.profile")
+                LabeledContent("车机", value: model.vehicleProfile.headUnit)
+                if model.vehicleProfile.isExperimental {
+                    Label("实验档位 · 本项目无该车型实车日志", systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.orange)
+                }
+                Text(model.vehicleProfile.verificationNote)
+                    .font(.subheadline).foregroundStyle(.secondary)
+            } header: { Text("车型") } footer: {
+                Text("档位只影响下一次连接：EA 协议尝试顺序与画面参数默认值。切换不会中断正在运行的车机会话。")
+            }
+            Section {
+                Picker("画面档位", selection: $model.videoTier) {
+                    ForEach(CarLifeVideoTier.allCases, id: \.rawValue) { tier in
+                        Text(tier.title).tag(tier)
+                    }
+                }.accessibilityIdentifier("settings.vehicle.videoTier")
+                LabeledContent("当前生效", value: model.videoTier.title)
+            } header: { Text("画面尺寸 / 分辨率 / 帧率") } footer: {
+                Text("同时作用于本机 CarPlay 源、车机协商上限和触控反向映射，三者始终一致。默认档位（720p / 30 fps）与上游一致。CR-V 若出现拉伸、黑屏或频繁重连，先回到默认档再逐档尝试。修改后需停止并重新开始投屏。")
+            }
+            Section {
+                Picker("USB 协议顺序", selection: $model.usbProtocolPreference) {
+                    ForEach(CarLifeUSBProtocolPreference.allCases, id: \.rawValue) { pref in
+                        Text(pref.title).tag(pref)
+                    }
+                }.accessibilityIdentifier("settings.vehicle.protocolOrder")
+                Text(model.usbProtocolPreference.note).font(.subheadline).foregroundStyle(.secondary)
+                if model.usbProtocolPreference != model.vehicleProfile.usbProtocolPreference {
+                    Button("恢复为车型默认顺序") {
+                        model.usbProtocolPreference = model.vehicleProfile.usbProtocolPreference
+                    }
+                }
+            } header: { Text("协议配置") } footer: {
+                Text("仅调整本 App 打开 EASession 的尝试顺序，不会新增协议，也不会改变 iOS 在插线时拉起哪个 App。")
+            }
+        }
+        .navigationTitle("车型与画面").navigationBarTitleDisplayMode(.inline)
     }
 
     private var connectionSettings: some View {
@@ -308,7 +366,7 @@ private struct ProjectionHome: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(source.isActive ? (source.isReady ? model.statusTitle : "正在启动 CarPlay") : "准备好出发")
                         .font(.title.bold()).accessibilityIdentifier("projection.status")
-                    Label(model.selectedMode.title + " · 1280 × 720", systemImage: model.selectedMode == .wired ? "cable.connector" : "wifi")
+                    Label(model.selectedMode.title + " · " + model.videoTier.title, systemImage: model.selectedMode == .wired ? "cable.connector" : "wifi")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 ZStack {

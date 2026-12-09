@@ -157,7 +157,8 @@ enum DiscoveryPlanTests {
             let absent = CarLifeWiredDiagnostics.waitingReason(accessoryCount: 0, hasMatch: false, elapsed: 12)
             let pending = CarLifeWiredDiagnostics.waitingReason(accessoryCount: 1, hasMatch: false, elapsed: 12)
             let denied = CarLifeWiredDiagnostics.waitingReason(accessoryCount: 1, hasMatch: true, elapsed: 12)
-            Harness.expect(absent.contains("返回型格CarLife"), "Baidu launch has a recovery step")
+            Harness.expect(absent.contains("请先断开它的车机连接") && absent.contains("返回本 App"),
+                           "Baidu launch has a recovery step without a hard-coded car model")
             Harness.expect(pending.contains("尚未匹配"), "auth/protocol diagnostic distinct")
             Harness.expect(denied.contains("打开通信会话"), "session rejection distinct")
             Harness.expect(!CarLifeWiredDiagnostics.waitingReason(accessoryCount: 0, hasMatch: false, elapsed: 0).contains("已连接"), "no premature success")

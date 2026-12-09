@@ -1,4 +1,16 @@
-# HondaCarlifeToCarplay
+# HondaCarlifeToCarplay — CR-V 适配派生版
+
+> **本仓库是派生版本（fork），不是上游原版。** 上游：
+> [huaungwj/HondaCarlifeToCarplay](https://github.com/huaungwj/HondaCarlifeToCarplay) v0.9.10，
+> 许可证 **AGPL-3.0-only**。本分支于 2026-12-09 增加了 2023 款东风本田 CR-V
+> （Honda CONNECT 3.0 / 有线 CarLife）车型档位、可配置画面尺寸与帧率、USB 协议顺序，
+> 以及云端编译与 Swift 测试工作流。全部改动清单、许可证与源码提供方式见
+> **[`NOTICE.md`](NOTICE.md)**；适配证据与实车排查见
+> [`docs/CR-V-2023-适配检查.md`](docs/CR-V-2023-适配检查.md)。
+>
+> 本仓库以**公开仓库**发布，满足 AGPL-3.0 第 5 / 6 / 13 条对修改标注与
+> Corresponding Source 的要求；CI 生成的每个 IPA 都附带记录 commit SHA 的
+> `SOURCE-INFO.txt`。这是非官方项目，且**不含 MFi 身份与签名证书**。
 
 ![App icon](App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png)
 
@@ -60,6 +72,22 @@ python3 scripts/make_xcodeproj.py
 ./scripts/package_ipa.sh
 ```
 
+### 云端编译（无需 Mac）
+
+本分支提供 `.github/workflows/build-test-ipa.yml`：在 GitHub Actions 的
+`macos-latest` 运行器上依次执行 Python 单测、Swift host 协议测试
+（`run_tests.sh`）、Swift LocalCarPlay 测试（不依赖 MFi 身份的子集）、
+生成 Xcode 工程、`xcodebuild` 未签名编译、打包 IPA，最后上传
+`HondaCarlifeToCarplay-CRV-unsigned-IPA` 产物与 `SOURCE-INFO.txt`。
+
+在仓库 **Actions → Build and Test (CR-V edition) → Run workflow** 手动触发，
+或推送 `v*` 标签。产物 IPA 未签名，需自行签名安装；`SOURCE-INFO.txt` 记录
+构建所用 commit，可据此检出完全对应的源码。
+
+> `run_carplay_tests.sh` 的完整套件包含 `LocalIdentityResourceTests`，它要求
+> `App/LocalIdentity/` 中存在自备的 MFi 身份三件套。公开仓库不含任何身份材料，
+> 因此 CI 以 `--bonjour-only` 运行不依赖身份的子集；在本地备好身份后可运行完整套件。
+
 只构建 App：
 
 ```sh
@@ -118,6 +146,10 @@ python3 scripts/make_xcodeproj.py
 - App 图标来源：
   [Honda Fun App SVG](https://www.honda-taiwan.com.tw/images/footer/HondaFunApp.svg)。
   图标仅用于标识本项目，不代表本田官方认可。
+- **派生版声明与源码提供**：本仓库是上游 v0.9.10 的修改版，完整改动清单、
+  AGPL 第 5 / 6 / 13 条声明、Corresponding Source 获取方式与第三方许可入口
+  统一见 [`NOTICE.md`](NOTICE.md)。公开仓库本身即为源码发布；分发 IPA 时须同时
+  提供 `LICENSE`、`NOTICE.md` 与源码入口。
 
 ## 相关文档
 
