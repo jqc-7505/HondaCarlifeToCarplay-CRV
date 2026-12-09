@@ -29,7 +29,7 @@ enum VehicleProfileTests {
             Harness.equal(crv.usbProtocolPreference, .hondaFirst)
             Harness.equal(crv.isExperimental, true)
             Harness.expect(crv.headUnit.contains("10.1"), "CR-V head unit names the 10.1 inch screen")
-            Harness.expect(crv.verificationNote.contains("没有 CR-V 实车日志"),
+            Harness.expect(crv.verificationNote.contains("没有任何 CR-V 实车日志"),
                            "the preset must not claim real-car verification")
             Harness.expect(CarLifeVehicleProfile.integra2023.verificationNote.contains("尚未通过"),
                            "the upstream preset also documents its unverified USB handshake")
